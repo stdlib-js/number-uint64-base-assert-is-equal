@@ -45,14 +45,32 @@ limitations under the License.
 
 <!-- Package usage documentation. -->
 
+<section class="installation">
 
+## Installation
+
+```bash
+npm install @stdlib/number-uint64-base-assert-is-equal
+```
+
+Alternatively,
+
+-   To load the package in a website via a `script` tag without installation and bundlers, use the [ES Module][es-module] available on the [`esm`][esm-url] branch (see [README][esm-readme]).
+-   If you are using Deno, visit the [`deno`][deno-url] branch (see [README][deno-readme] for usage intructions).
+-   For use in Observable, or in browser/node environments, use the [Universal Module Definition (UMD)][umd] build available on the [`umd`][umd-url] branch (see [README][umd-readme]).
+
+The [branches.md][branches-url] file summarizes the available branches and displays a diagram illustrating their relationships.
+
+To view installation and usage instructions specific to each branch build, be sure to explicitly navigate to the respective README files on each branch, as linked to above.
+
+</section>
 
 <section class="usage">
 
 ## Usage
 
 ```javascript
-import isEqual from 'https://cdn.jsdelivr.net/gh/stdlib-js/number-uint64-base-assert-is-equal@deno/mod.js';
+var isEqual = require( '@stdlib/number-uint64-base-assert-is-equal' );
 ```
 
 #### isEqual( a, b )
@@ -60,7 +78,7 @@ import isEqual from 'https://cdn.jsdelivr.net/gh/stdlib-js/number-uint64-base-as
 Tests whether two 64-bit unsigned integers are equal.
 
 ```javascript
-import Uint64 from 'https://cdn.jsdelivr.net/gh/stdlib-js/number-uint64-ctor@deno/mod.js';
+var Uint64 = require( '@stdlib/number-uint64-ctor' );
 
 var a = new Uint64( 1234 );
 var b = Uint64.of( 0, 1234 );
@@ -68,6 +86,53 @@ var b = Uint64.of( 0, 1234 );
 var out = isEqual( a, b );
 // returns true
 ```
+
+#### isEqual.words( ah, al, bh, bl )
+
+Tests whether two 64-bit unsigned integers are equal using word comparison.
+
+```javascript
+var bool = isEqual.words( 0, 5, 0, 5 );
+// returns true
+
+bool = isEqual.words( 0, 5, 0, 10 );
+// returns false
+```
+
+The function supports the following parameters:
+
+-   **ah**: high 32-bit word of the first 64-bit unsigned integer.
+-   **al**: low 32-bit word of the first 64-bit unsigned integer.
+-   **bh**: high 32-bit word of the second 64-bit unsigned integer.
+-   **bl**: low 32-bit word of the second 64-bit unsigned integer.
+
+#### isEqual.strided( a, strideA, offsetA, b, strideB, offsetB )
+
+Tests whether two 64-bit unsigned integers stored in integer-valued strided array views are equal.
+
+```javascript
+var Uint32Array = require( '@stdlib/array-uint32' );
+
+var a = new Uint32Array( [ 0, 5 ] );
+var b = new Uint32Array( [ 0, 5 ] );
+
+var bool = isEqual.strided( a, 1, 0, b, 1, 0 );
+// returns true
+
+b = new Uint32Array( [ 0, 10 ] );
+
+bool = isEqual.strided( a, 1, 0, b, 1, 0 );
+// returns false
+```
+
+The function supports the following parameters:
+
+-   **a**: first 64-bit unsigned integer strided array view containing interleaved 32-bit unsigned integer high and low order words.
+-   **strideA**: stride length for `a`.
+-   **offsetA**: starting index for `a`.
+-   **b**: second 64-bit unsigned integer strided array view containing interleaved 32-bit unsigned integer high and low order words.
+-   **strideB**: stride length for `b`.
+-   **offsetB**: starting index for `b`.
 
 </section>
 
@@ -90,8 +155,9 @@ var out = isEqual( a, b );
 <!-- eslint no-undef: "error" -->
 
 ```javascript
-import Uint64 from 'https://cdn.jsdelivr.net/gh/stdlib-js/number-uint64-ctor@deno/mod.js';
-import isEqual from 'https://cdn.jsdelivr.net/gh/stdlib-js/number-uint64-base-assert-is-equal@deno/mod.js';
+var Uint64 = require( '@stdlib/number-uint64-ctor' );
+var Uint32Array = require( '@stdlib/array-uint32' );
+var isEqual = require( '@stdlib/number-uint64-base-assert-is-equal' );
 
 var a = new Uint64( 1234 );
 var b = Uint64.of( 0, 1234 );
@@ -101,6 +167,21 @@ var out = isEqual( a, b );
 a = new Uint64( 1234 );
 b = new Uint64( 5678 );
 out = isEqual( a, b );
+// returns false
+
+out = isEqual.words( 0, 1234, 0, 1234 );
+// returns true
+
+out = isEqual.words( 0, 1234, 0, 5678 );
+// returns false
+
+var x = new Uint32Array( [ 0, 1234 ] );
+var y = new Uint32Array( [ 0, 1234 ] );
+out = isEqual.strided( x, 1, 0, y, 1, 0 );
+// returns true
+
+y = new Uint32Array( [ 0, 5678 ] );
+out = isEqual.strided( x, 1, 0, y, 1, 0 );
 // returns false
 ```
 
@@ -133,7 +214,7 @@ out = isEqual( a, b );
 
 ## Notice
 
-This package is part of [stdlib][stdlib], a standard library with an emphasis on numerical and scientific computing. The library provides a collection of robust, high performance libraries for mathematics, statistics, streams, utilities, and more.
+This package is part of [stdlib][stdlib], a standard library for JavaScript and Node.js, with an emphasis on numerical and scientific computing. The library provides a collection of robust, high performance libraries for mathematics, statistics, streams, utilities, and more.
 
 For more information on the project, filing bug reports and feature requests, and guidance on how to develop [stdlib][stdlib], see the main project [repository][stdlib].
 
