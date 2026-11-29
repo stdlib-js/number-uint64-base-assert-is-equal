@@ -37,16 +37,21 @@
     "url": "https://github.com/stdlib-js/stdlib/issues"
   },
   "dependencies": {
-    "@stdlib/number-uint64-base-to-words": "github:stdlib-js/number-uint64-base-to-words#main",
-    "@stdlib/types": "^0.5.1"
+    "@stdlib/number-uint64-base-get-high-word": "github:stdlib-js/number-uint64-base-get-high-word#main",
+    "@stdlib/number-uint64-base-get-low-word": "github:stdlib-js/number-uint64-base-get-low-word#main",
+    "@stdlib/types": "^0.5.1",
+    "@stdlib/utils-define-nonenumerable-read-only-property": "^0.2.3"
   },
   "devDependencies": {
+    "@stdlib/array-uint32": "^0.2.3",
     "@stdlib/assert-has-bigint-support": "^0.2.3",
     "@stdlib/assert-is-boolean": "^0.2.3",
+    "@stdlib/assert-is-method": "^0.2.3",
     "@stdlib/bigint-ctor": "^0.2.3",
-    "@stdlib/constants-float64-max-safe-integer": "^0.2.3",
+    "@stdlib/constants-uint32-max": "^0.2.3",
     "@stdlib/number-uint64-ctor": "github:stdlib-js/number-uint64-ctor#main",
     "@stdlib/random-array-discrete-uniform": "^0.2.2",
+    "@stdlib/string-format": "^0.2.3",
     "tape": "git+https://github.com/kgryte/tape.git#fix/globby",
     "istanbul": "^0.4.1",
     "tap-min": "git+https://github.com/Planeshifter/tap-min.git",
